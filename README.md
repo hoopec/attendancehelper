@@ -52,6 +52,29 @@
 ./gradlew :app:assembleDebug
 ```
 
+## GitHub 自动构建与 Release 发布
+
+项目已内置 GitHub Actions 工作流：`.github/workflows/android-release.yml`
+
+- 触发方式：
+  - 推送标签：`v*`（例如 `v1.0.0`）
+  - 手动触发：GitHub Actions 页面 `Run workflow`
+- 自动产物：
+  - 多架构 APK：`armeabi-v7a / arm64-v8a / x86_64`
+  - Universal APK（通用包）
+  - AAB（`bundleRelease`）
+- 发布位置：对应标签的 GitHub Release 附件
+
+### 常用发布命令
+
+```bash
+git tag v1.0.0
+git push origin main
+git push origin v1.0.0
+```
+
+推送标签后，GitHub 会自动构建并发布到 Release。
+
 ## 项目结构（核心）
 
 - `app/src/main/java/com/hoopec/attendancehelper/MainActivity.kt`
